@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <div id="custom-message" class="modal-hidden">
+    <div class="modal-content">
+        <span id="message-text"></span>
+    </div>
+  </div>
+  
+  <div id="confirm-modal" class="modal-hidden">
+    <div class="modal-content">
+        <span id="confirm-text"></span>
+        <div class="modal-buttons">
+            <button id="confirm-yes" class="reset-button">Yes, Reset</button>
+            <button id="confirm-no" class="modal-cancel">Cancel</button>
+        </div>
+    </div>
+  </div>
+
+  <div id="welcome-modal" class="modal-hidden">
+    <div class="modal-content">
+        <h2>👋 Welcome to Your Todo Planner!</h2>
+        <p>Here's how to use the interactive cells to manage your tasks:</p>
+        
+        <div class="guidance-section">
+            <h3>🖥️ Desktop / Tablet Usage</h3>
+            <ul>
+                <li><strong>Add/Complete:</strong> Single Click on any empty cell.</li>
+                <li><strong>Edit:</strong> Double Click (or use the Edit icon on hover).</li>
+                <li><strong>Delete:</strong> Hover and click the Trash icon.</li>
+            </ul>
+        </div>
+
+        <div class="guidance-section">
+            <h3>📱 Mobile / Touch Usage</h3>
+            <ul>
+                <li><strong>Add/Complete:</strong> Single Tap on any cell.</li>
+                <li><strong>Edit:</strong> Double Tap (or use the Edit icon on hover).</li>
+                <li><strong>Delete:</strong> Hover and click the Trash icon.</li>
+            </ul>
+        </div>
+        
+        <div class="modal-buttons">
+            <button id="welcome-close-btn" class="save-btn">Get Started</button>
+        </div>
+    </div>
+  </div>
+  
+  <div class="main">
+    <h1>To<span>do</span></h1>
+    <div class="container">
+      <input type="text" placeholder="Add New Task">
+      <button>Add</button>
+      <table class="todo-table" id="todo-table">
+        <tr>
+          <td><span class="label"></span></td>         
+          <td><span class="label">Sun</span></td>
+          <td><span class="label">Mon</span></td>
+          <td><span class="label">Tue</span></td>
+          <td><span class="label">Wed</span></td>
+          <td><span class="label">Thu</span></td>
+          <td><span class="label">Fri</span></td>
+          <td><span class="label">Sat</span></td>
+        </tr>
+        
+        <tr>
+          <td>
+            <span class="label">1</span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>        
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <span class="label">2</span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>         
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+        </tr>
+        
+        <tr>
+          <td>
+            <span class="label">3</span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>         
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+          <td>
+            <span class="label"></span>
+            <div class="hover-box">
+                <div class="all-icons-container">
+                    <div class="icon trash" data-tooltip="Delete Task"><i class='bx bx-trash'></i></div>
+                    <div class="icon edit" data-tooltip="Edit Task"><i class='bx bx-edit'></i></div>
+                </div>
+            </div>
+          </td>
+        </tr>
+        
+      </table>   
+      
+      <div class="row-actions-container">
+        <button id="add-row-btn" class="add-btn">Add Row</button>
+        <button id="remove-row-btn" class="remov-btn">Remove Row</button>
+        <button id="save-data-btn" class="save-btn">Save Data</button>
+        <button id="reset-button" class="reset-button" onclick="resetPage()">Reset</button>
+      </div>
+    </div>
+  </div>
+  <script src="main.js"></script>
+</body>
+</html>
